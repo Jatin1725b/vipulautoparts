@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vipul Auto Parts — Mulund, Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1565C0;
+    --blue-dark: #0D47A1;
+    --blue-mid: #1976D2;
+    --blue-light: #E3F2FD;
+    --blue-xlight: #F0F7FF;
+    --accent: #2196F3;
+    --black: #0D1B2A;
+    --steel: #1E3A5F;
+    --mid: #5C7A9E;
+    --white: #FFFFFF;
+    --silver: #F5F8FC;
+    --wa: #25D366;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--black); background: var(--white); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    background: var(--blue-dark);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: 1px; }
+  .logo span { color: #90CAF9; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { color: #90CAF9; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta { background: var(--wa); color: var(--white) !important; padding: 8px 18px; border-radius: 6px; font-weight: 600 !important; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--blue-mid) 100%);
+    color: var(--white);
+    padding: 80px 5% 70px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -80px;
+    width: 460px; height: 460px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #90CAF9; text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { font-family: 'Rajdhani', sans-serif; font-size: clamp(38px, 5vw, 60px); font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: #90CAF9; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 440px; margin-bottom: 32px; line-height: 1.7; }
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--white); color: var(--blue-dark); padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: background .2s, transform .1s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: #E3F2FD; transform: translateY(-1px); }
+  .btn-wa { background: var(--wa); color: var(--white); padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s; }
+  .btn-wa:hover { opacity: .9; }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .stat { border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 18px 20px; background: rgba(255,255,255,0.07); }
+  .stat-num { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; color: #90CAF9; line-height: 1; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--blue-dark); padding: 14px 5%; display: flex; gap: 40px; overflow-x: auto; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.1); }
+  .trust-item { color: #90CAF9; font-size: 13px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+  .trust-item::before { content: '✓'; color: var(--white); }
+
+  /* SECTIONS */
+  section { padding: 72px 5%; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+  .section-title { font-family: 'Rajdhani', sans-serif; font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; color: var(--black); line-height: 1.15; margin-bottom: 14px; }
+  .section-sub { font-size: 16px; color: var(--mid); max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* CATEGORIES */
+  .categories { background: var(--silver); }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .cat-card { background: var(--white); border-radius: 12px; padding: 24px 20px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: border-color .2s, transform .2s, box-shadow .2s; text-decoration: none; color: var(--black); display: block; }
+  .cat-card:hover { border-color: var(--blue-mid); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(21,101,192,.14); }
+  .cat-icon { font-size: 34px; margin-bottom: 10px; }
+  .cat-name { font-weight: 600; font-size: 14px; }
+  .cat-count { font-size: 12px; color: var(--mid); margin-top: 3px; }
+
+  /* ORDER STEPS */
+  .order-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  .order-step { text-align: center; }
+  .step-num { width: 52px; height: 52px; background: var(--blue-light); color: var(--blue); border-radius: 50%; font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+  .order-step h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .order-step p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+  /* BRANDS */
+  .brands { background: var(--silver); }
+  .brand-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .brand-tag { background: var(--white); border: 1px solid #BBDEFB; border-radius: 20px; padding: 8px 18px; font-size: 14px; font-weight: 500; color: var(--steel); }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .testi-card { background: var(--silver); border-radius: 12px; padding: 24px; border-left: 4px solid var(--blue-mid); }
+  .testi-text { font-size: 15px; color: var(--steel); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testi-name { font-weight: 600; font-size: 14px; }
+  .testi-role { font-size: 13px; color: var(--mid); }
+  .stars { color: #F39C12; font-size: 14px; margin-bottom: 10px; }
+
+  /* ORDER FORM */
+  .order-section { background: var(--blue-dark); color: var(--white); }
+  .order-section .section-title { color: var(--white); }
+  .order-section .section-sub { color: rgba(255,255,255,0.6); }
+  .order-section .section-label { color: #90CAF9; }
+  .order-form { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 36px; max-width: 680px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); }
+  .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 12px 14px; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s; width: 100%; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #90CAF9; }
+  .form-group select option { background: var(--blue-dark); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { width: 100%; background: var(--wa); color: var(--white); border: none; border-radius: 8px; padding: 15px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; transition: opacity .2s; font-family: 'Inter', sans-serif; }
+  .form-submit:hover { opacity: .9; }
+  .form-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 10px; text-align: center; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
+  .contact-icon { width: 44px; height: 44px; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contact-label { font-size: 12px; color: var(--mid); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .contact-value { font-size: 15px; font-weight: 500; margin-top: 2px; color: var(--black); text-decoration: none; display: block; }
+  .contact-value:hover { color: var(--blue); }
+  .map-embed { border-radius: 12px; overflow: hidden; height: 300px; border: 1px solid #BBDEFB; }
+  .map-embed iframe { width: 100%; height: 100%; border: none; }
+
+  /* FOOTER */
+  footer { background: var(--blue-dark); color: rgba(255,255,255,0.5); padding: 32px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer .logo { font-size: 18px; }
+  footer p { font-size: 13px; }
+
+  /* WA FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; background: var(--wa); color: var(--white); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.45); z-index: 200; transition: transform .2s; }
+  .wa-float:hover { transform: scale(1.1); }
+
+  .btn-call { display: inline-flex; align-items: center; gap: 7px; background: var(--blue-light); color: var(--blue-dark); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background .2s; }
+  .btn-call:hover { background: #BBDEFB; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .order-form { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VIPUL <span>AUTO PARTS</span></div>
+  <ul>
+    <li><a href="#parts">Parts</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/919321346687?text=Hi%2C%20I%20want%20to%20order%20auto%20parts" class="nav-cta" target="_blank">📱 WhatsApp Order</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Trusted Since 1998 · Mulund West, Mumbai</div>
+    <h1>Mumbai's Trusted<br>Auto Body <span>Parts</span><br>Supplier</h1>
+    <p>27 years supplying mechanics, garages, and workshops across Mumbai with genuine auto body parts. Same-day availability on thousands of SKUs.</p>
+    <div class="btn-group">
+      <a href="#order" class="btn-primary">📋 Place an Order</a>
+      <a href="https://wa.me/919321346687?text=Hi%2C+I+need+auto+body+parts" class="btn-wa" target="_blank">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">27+</div><div class="stat-label">Years in business</div></div>
+      <div class="stat"><div class="stat-num">Same Day</div><div class="stat-label">Delivery available</div></div>
+    </div>
+  </div>
+  <div style="text-align:center">
+    <div style="background:rgba(255,255,255,0.08);border-radius:16px;padding:32px;border:1px solid rgba(255,255,255,0.15)">
+      <div style="font-size:64px;margin-bottom:16px">🔧</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px">Need a part fast?</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:20px">Send part name or car model on WhatsApp — we confirm availability in minutes.</div>
+      <a href="https://wa.me/919321346687?text=Hi%2C+I+need+a+part+for+my+vehicle" class="btn-wa" target="_blank" style="width:100%;justify-content:center">💬 Chat on WhatsApp</a>
+      <div style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.3)">Reply within 15 minutes · Mon–Sat 8am–8pm</div>
+      <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.12);padding-top:14px">
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:10px">Or call us directly</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <a href="tel:+919321346687" style="background:var(--blue-mid);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">📞 93213 46687</a>
+          <a href="tel:+917303436687" style="background:var(--blue-mid);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">📞 73034 36687</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span class="trust-item">Genuine Body Parts</span>
+  <span class="trust-item">27 Years Trusted</span>
+  <span class="trust-item">Same-Day Delivery</span>
+  <span class="trust-item">GST Invoice Provided</span>
+  <span class="trust-item">Credit Available for Garages</span>
+</div>
+
+<section class="categories" id="parts">
+  <div class="section-label">What we stock</div>
+  <div class="section-title">Auto body parts for every vehicle</div>
+  <div class="section-sub">Bumpers, panels, mirrors, lights and more — for cars, SUVs, vans and commercial vehicles.</div>
+  <div class="cat-grid">
+    <a href="#order" class="cat-card"><div class="cat-icon">🚗</div><div class="cat-name">Bumpers & Grilles</div><div class="cat-count">Front & rear bumpers</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🪟</div><div class="cat-name">Doors & Panels</div><div class="cat-count">Door skins, fenders, hoods</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🔦</div><div class="cat-name">Lights & Lamps</div><div class="cat-count">Headlights, taillights, DRLs</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🪞</div><div class="cat-name">Mirrors</div><div class="cat-count">ORVM, inner mirrors</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🪆</div><div class="cat-name">Bonnet & Boot</div><div class="cat-count">Hood, dicky, hinges</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🪛</div><div class="cat-name">Handles & Locks</div><div class="cat-count">Door handles, locks, keys</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🧱</div><div class="cat-name">Glass & Windshield</div><div class="cat-count">Windshield, door glass</div></a>
+    <a href="#order" class="cat-card"><div class="cat-icon">🔩</div><div class="cat-name">Body Hardware</div><div class="cat-count">Clips, mouldings, trims</div></a>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Simple process</div>
+  <div class="section-title">Order in 3 easy steps</div>
+  <div class="section-sub">No complicated process — call, WhatsApp, or fill the form below.</div>
+  <div class="order-steps">
+    <div class="order-step">
+      <div class="step-num">1</div>
+      <h3>Tell us what you need</h3>
+      <p>Share the part name or vehicle make & model. WhatsApp or call us on 93213 46687.</p>
+    </div>
+    <div class="order-step">
+      <div class="step-num">2</div>
+      <h3>We confirm & quote</h3>
+      <p>We check stock and send you availability + pricing within 15 minutes during business hours.</p>
+    </div>
+    <div class="order-step">
+      <div class="step-num">3</div>
+      <h3>Pick up or get delivered</h3>
+      <p>Collect from Shop No. 5, Vaishnavi Dham, Mulund West — or we deliver same day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="brands">
+  <div class="section-label">Brands we carry</div>
+  <div class="section-title">Genuine & quality brands</div>
+  <div class="section-sub" style="margin-bottom:28px">OEM and quality aftermarket brands trusted by professional body shops and garages.</div>
+  <div class="brand-grid">
+    <span class="brand-tag">Maruti OEM</span>
+    <span class="brand-tag">Tata OEM</span>
+    <span class="brand-tag">Hyundai OEM</span>
+    <span class="brand-tag">Honda OEM</span>
+    <span class="brand-tag">Bosch</span>
+    <span class="brand-tag">Lumax</span>
+    <span class="brand-tag">Fiem</span>
+    <span class="brand-tag">Minda</span>
+    <span class="brand-tag">Valeo</span>
+    <span class="brand-tag">SJS</span>
+    <span class="brand-tag">Motherson</span>
+    <span class="brand-tag">Mahindra OEM</span>
+    <span class="brand-tag">Toyota OEM</span>
+    <span class="brand-tag">+ many more</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">What mechanics say</div>
+  <div class="section-title">Trusted by garages across Mumbai</div>
+  <div class="section-sub">Real feedback from mechanics and body shops who rely on us daily.</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Vipul bhai ka stock kabhi miss nahi hota. 20 saal se yahi se lete hain — price bhi sahi, quality bhi genuine."</div>
+      <div class="testi-name">Raju Sharma</div>
+      <div class="testi-role">Auto Garage, Mulund</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Body parts ke liye Mulund mein sabse reliable supplier. Bumpers, lights, mirrors — sab ek jagah milta hai."</div>
+      <div class="testi-name">Santosh Patil</div>
+      <div class="testi-role">Body Shop, Thane</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"GST invoice milta hai, same day delivery bhi. Dusre supplier itni suvidha nahi dete. Best in Mumbai West."</div>
+      <div class="testi-name">Imran Khan</div>
+      <div class="testi-role">Workshop, Bhandup</div>
+    </div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="section-label">Place an order</div>
+  <div class="section-title">Tell us what you need</div>
+  <div class="section-sub">Fill this form and we'll WhatsApp you back with availability & pricing within 15 minutes.</div>
+  <div class="order-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="f-name" placeholder="Raju Sharma" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp number</label>
+        <input type="tel" id="f-phone" placeholder="98XXXXXXXX" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vehicle make & model</label>
+        <input type="text" id="f-vehicle" placeholder="e.g. Maruti Swift, Hyundai i20" />
+      </div>
+      <div class="form-group">
+        <label>Part category</label>
+        <select id="f-category">
+          <option value="">Select category</option>
+          <option>Bumpers & Grilles</option>
+          <option>Doors & Panels</option>
+          <option>Lights & Lamps</option>
+          <option>Mirrors (ORVM)</option>
+          <option>Bonnet & Boot</option>
+          <option>Handles & Locks</option>
+          <option>Glass & Windshield</option>
+          <option>Body Hardware & Trims</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Part name or description</label>
+      <textarea id="f-parts" placeholder="e.g. Front bumper for Swift 2019 ZXI, or left ORVM for Hyundai Creta 2022..."></textarea>
+    </div>
+    <button class="form-submit" onclick="sendWhatsApp()">💬 Send Order Request on WhatsApp</button>
+    <div class="form-note">We'll reply within 15 minutes · Mon–Sat 8am–8pm · Sun 9am–2pm</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Find us</div>
+  <div class="section-title">Visit or get in touch</div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value" style="cursor:default">Shop No. 5, Vaishnavi Dham,<br>Purushottam Kheraj Road, Keshav Pada,<br>Mulund West, Mumbai – 400080</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Call / WhatsApp</div>
+          <a href="tel:+919321346687" class="contact-value">+91 93213 46687</a>
+          <a href="tel:+917303436687" class="contact-value">+91 73034 36687</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <a href="https://wa.me/919321346687?text=Hi%2C+I+need+auto+body+parts" class="btn-wa" target="_blank" style="padding:9px 16px;font-size:13px;border-radius:6px">💬 WhatsApp</a>
+            <a href="tel:+919321346687" class="btn-call">📞 Call Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Business Hours</div>
+          <div class="contact-value" style="cursor:default">Mon – Sat: 8:00 AM – 8:00 PM<br><span style="font-size:13px;color:var(--mid)">Sunday: 9:00 AM – 2:00 PM</span></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🚚</div>
+        <div>
+          <div class="contact-label">Delivery Zone</div>
+          <div class="contact-value" style="cursor:default">Mulund · Thane · Bhandup · Vikhroli<br>Ghatkopar · Powai · Navi Mumbai<br><span style="font-size:13px;color:var(--mid)">Same-day delivery available</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-embed">
+        <iframe src="https://maps.google.com/maps?q=Vipul+Auto+Parts,+Shop+5+Vaishnavi+Dham,+Purushottam+Kheraj+Road,+Mulund+West,+Mumbai+400080&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div style="margin-top:12px">
+        <a href="https://maps.app.goo.gl/9qZYBkMwSZWe2LC2A" target="_blank" class="btn-primary" style="font-size:14px;padding:11px 20px;color:var(--blue-dark)">📍 Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">VIPUL <span>AUTO PARTS</span></div>
+  <p>© 2025 Vipul Auto Parts · Shop No. 5, Vaishnavi Dham, Mulund West, Mumbai 400080</p>
+  <p style="font-size:12px">GST registered · All invoices provided</p>
+</footer>
+
+<a href="https://wa.me/919321346687?text=Hi%2C+I+want+to+order+auto+body+parts" class="wa-float" target="_blank" title="Order on WhatsApp">💬</a>
+
+<script>
+function sendWhatsApp() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const vehicle = document.getElementById('f-vehicle').value.trim();
+  const category = document.getElementById('f-category').value;
+  const parts = document.getElementById('f-parts').value.trim();
+  if (!name || !phone || !parts) {
+    alert('Please fill in your name, WhatsApp number, and parts needed.');
+    return;
+  }
+  const msg = `Hi Vipul Auto Parts! 🔧\n\n*New Order Request*\n\nName: ${name}\nPhone: ${phone}\nVehicle: ${vehicle || 'Not specified'}\nCategory: ${category || 'Not specified'}\nParts needed: ${parts}\n\nPlease confirm availability and pricing. Thank you!`;
+  window.open(`https://wa.me/919321346687?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
